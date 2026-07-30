@@ -1,4 +1,6 @@
 import os
+import platform
+import shutil
 
 # ======================================
 # Base Directory
@@ -16,6 +18,7 @@ DOCX_DIR = os.path.join(BASE_DIR, "docx")
 PPTX_DIR = os.path.join(BASE_DIR, "pptx_files")
 QR_DIR = os.path.join(BASE_DIR, "qr_codes")
 IMAGE_DIR = os.path.join(BASE_DIR, "images")
+THUMBNAIL_DIR = os.path.join(BASE_DIR, "thumbnails")
 
 # ======================================
 # Create folders automatically
@@ -28,24 +31,22 @@ for folder in [
     PPTX_DIR,
     QR_DIR,
     IMAGE_DIR,
+    THUMBNAIL_DIR,
 ]:
     os.makedirs(folder, exist_ok=True)
 
 # ======================================
-# LibreOffice
+# LibreOffice & Ghostscript
+# Works on both Windows and Linux (Render)
 # ======================================
 
-LIBREOFFICE_PATH = (
-    r"C:\Program Files\LibreOffice\program\soffice.exe"
-)
-
-# ======================================
-# Ghostscript
-# ======================================
-
-GS_PATH = (
-    r"C:\Program Files\gs\gs10.07.0\bin\gswin64c.exe"
-)
+if platform.system() == "Windows":
+    LIBREOFFICE_PATH = r"C:\Program Files\LibreOffice\program\soffice.exe"
+    GS_PATH = r"C:\Program Files\gs\gs10.07.0\bin\gswin64c.exe"
+else:
+    # Linux / Docker / Render
+    LIBREOFFICE_PATH = shutil.which("soffice") or "soffice"
+    GS_PATH = shutil.which("gs") or "gs"
 
 # ======================================
 # Compression Settings
@@ -60,16 +61,3 @@ SEARCH_ITERATIONS = 10
 # ======================================
 
 FILE_TTL = 30 * 60
-
-#  ======================================
-THUMBNAIL_DIR = "outputs/thumbnails"
-
-os.makedirs(THUMBNAIL_DIR, exist_ok=True)
-
-# Edit PDF =======================================
-THUMBNAIL_DIR = "thumbnails"
-
-os.makedirs(
-    THUMBNAIL_DIR,
-    exist_ok=True,
-)
