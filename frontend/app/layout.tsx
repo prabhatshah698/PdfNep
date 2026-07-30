@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pdfnep.com"),
+  metadataBase: new URL("https://pdf-nep.vercel.app"),
 
   title: {
     default: "PdfNep – Free Online PDF Tools",
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
 
     locale: "en_US",
 
-    url: "https://pdfnep.com",
+    url: "https://pdf-nep.vercel.app",
 
     siteName: "PdfNep",
 

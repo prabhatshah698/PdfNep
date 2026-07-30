@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Encrypt and password-protect PDF files online for free using PdfNep.",
 
-    url: "https://pdfnep.com/protect-pdf",
+    url: "https://pdf-nep.vercel.app/protect-pdf",
 
     siteName: "PdfNep",
 

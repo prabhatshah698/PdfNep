@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description:
       "Convert Excel spreadsheets into PDF documents online quickly, securely, and for free using PdfNep.",
 
-    url: "https://pdfnep.com/excel-to-pdf",
+    url: "https://pdf-nep.vercel.app/excel-to-pdf",
 
     siteName: "PdfNep",
 

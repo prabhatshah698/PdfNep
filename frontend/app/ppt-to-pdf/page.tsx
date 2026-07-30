@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description:
       "Convert PDF documents into editable Word files quickly and securely using PdfNep.",
 
-    url: "https://pdfnep.com/pdf-to-word",
+    url: "https://pdf-nep.vercel.app/pdf-to-word",
 
     siteName: "PdfNep",
 

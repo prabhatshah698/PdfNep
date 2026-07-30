@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
     },
 
-    sitemap: "https://pdfnep.com/sitemap.xml",
+    sitemap: "https://pdf-nep.vercel.app/sitemap.xml",
   };
 }

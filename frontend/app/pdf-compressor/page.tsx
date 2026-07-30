@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Reduce PDF file size quickly without losing quality using PdfNep's free online PDF compressor.",
 
-    url: "https://pdfnep.com/pdf-compressor",
+    url: "https://pdf-nep.vercel.app/pdf-compressor",
 
     siteName: "PdfNep",
 

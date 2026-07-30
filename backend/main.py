@@ -46,7 +46,8 @@ async def custom_http_exception_handler(
 
 origins = [
     "http://localhost:3000",
-    "https://pdfnep.vercel.app",
+    "http://127.0.0.1:3000",
+    "https://pdf-nep.vercel.app",
 ]
 
 app.add_middleware(

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description:
       "Convert, compress, merge, split, organize, protect and unlock PDF files online for free.",
 
-    url: "https://pdfnep.com",
+    url: "https://pdf-nep.vercel.app",
 
     siteName: "PdfNep",
 

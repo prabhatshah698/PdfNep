@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Combine multiple PDF documents into one PDF online with PdfNep. Fast, secure, and free.",
 
-    url: "https://pdfnep.com/merge-pdf",
+    url: "https://pdf-nep.vercel.app/merge-pdf",
 
     siteName: "PdfNep",
 

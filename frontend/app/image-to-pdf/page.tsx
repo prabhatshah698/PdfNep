@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description:
       "Convert JPG, PNG, JPEG and WEBP images into PDF files online for free using PdfNep.",
 
-    url: "https://pdfnep.com/image-to-pdf",
+    url: "https://pdf-nep.vercel.app/image-to-pdf",
 
     siteName: "PdfNep",
 

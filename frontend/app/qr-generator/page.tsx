@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Create custom QR codes for websites, text, email, phone numbers, and Wi-Fi instantly with PdfNep.",
 
-    url: "https://pdfnep.com/qr-generator",
+    url: "https://pdf-nep.vercel.app/qr-generator",
 
     siteName: "PdfNep",
 

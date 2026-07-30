@@ -70,7 +70,7 @@ export default function QrCodeGeneratorPage() {
                 setText(e.target.value)
               }
               rows={5}
-              placeholder="https://example.com"
+              placeholder="https://pdf-nep.vercel.app"
               className="
               mt-2
               w-full

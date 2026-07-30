@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Split PDF documents into separate files or extract selected pages online using PdfNep.",
 
-    url: "https://pdfnep.com/split-pdf",
+    url: "https://pdf-nep.vercel.app/split-pdf",
 
     siteName: "PdfNep",
 

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Reorder, rotate, remove, and organize PDF pages online with PdfNep.",
 
-    url: "https://pdfnep.com/organize-pdf",
+    url: "https://pdf-nep.vercel.app/organize-pdf",
 
     siteName: "PdfNep",
 
