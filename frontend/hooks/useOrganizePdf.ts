@@ -22,6 +22,10 @@ export default function useOrganizePdf() {
 
   const [progress, setProgress] = useState(0);
 
+  const [uploading, setUploading] = useState(false);
+
+  const [uploadProgress, setUploadProgress] = useState(0);
+
   const [downloadUrl, setDownloadUrl] =
     useState<string | null>(null);
 
@@ -32,6 +36,7 @@ export default function useOrganizePdf() {
   const addFile = async (
     selectedFiles: FileList | File[]
   ) => {
+
     const files = Array.from(selectedFiles);
 
     const pdf = files.find(
@@ -50,27 +55,54 @@ export default function useOrganizePdf() {
       setDownloadUrl(null);
     }
 
-    setLoading(true);
+    setUploading(true);
+    setUploadProgress(0);
 
     try {
+
       const formData = new FormData();
 
       formData.append("file", pdf);
 
       const response = await axios.post(
         `${API_URL}/organize-pdf/preview`,
-        formData
+        formData,
+        {
+          headers: {
+            "Content-Type":
+              "multipart/form-data",
+          },
+
+          onUploadProgress: (event) => {
+
+            if (!event.total) return;
+
+            setUploadProgress(
+              Math.round(
+                (event.loaded * 100) /
+                  event.total
+              )
+            );
+          },
+        }
       );
+
+      setUploadProgress(100);
 
       setFile(pdf);
 
       setPages(response.data.pages);
 
     } catch (error) {
+
       console.error(error);
+
       alert("Unable to load PDF.");
+
     } finally {
-      setLoading(false);
+
+      setUploading(false);
+
     }
   };
 
@@ -130,7 +162,8 @@ export default function useOrganizePdf() {
         page.id === id
           ? {
               ...page,
-              rotation: (page.rotation + 90) % 360,
+              rotation:
+                (page.rotation + 90) % 360,
             }
           : page
       )
@@ -147,8 +180,11 @@ export default function useOrganizePdf() {
   // ==========================
 
   const deletePage = (id: string) => {
+
     setPages((prev) =>
-      prev.filter((page) => page.id !== id)
+      prev.filter(
+        (page) => page.id !== id
+      )
     );
 
     if (downloadUrl) {
@@ -161,8 +197,12 @@ export default function useOrganizePdf() {
   // Duplicate Page
   // ==========================
 
-  const duplicatePage = (id: string) => {
+  const duplicatePage = (
+    id: string
+  ) => {
+
     setPages((prev) => {
+
       const index = prev.findIndex(
         (p) => p.id === id
       );
@@ -176,7 +216,11 @@ export default function useOrganizePdf() {
 
       const updated = [...prev];
 
-      updated.splice(index + 1, 0, copy);
+      updated.splice(
+        index + 1,
+        0,
+        copy
+      );
 
       return updated;
     });
@@ -192,9 +236,11 @@ export default function useOrganizePdf() {
   // ==========================
 
   const convert = async () => {
+
     if (!file) return;
 
     try {
+
       setLoading(true);
 
       setProgress(0);
@@ -204,14 +250,20 @@ export default function useOrganizePdf() {
         setDownloadUrl(null);
       }
 
-      const formData = new FormData();
+      const formData =
+        new FormData();
 
-      formData.append("file", file);
+      formData.append(
+        "file",
+        file
+      );
 
       formData.append(
         "order",
         JSON.stringify(
-          pages.map((p) => p.pageNumber)
+          pages.map(
+            (p) => p.pageNumber
+          )
         )
       );
 
@@ -227,24 +279,30 @@ export default function useOrganizePdf() {
         )
       );
 
-      const response = await axios.post(
-        `${API_URL}/organize-pdf`,
-        formData,
-        {
-          responseType: "blob",
+      const response =
+        await axios.post(
+          `${API_URL}/organize-pdf`,
+          formData,
+          {
+            responseType: "blob",
 
-          onUploadProgress: (event) => {
-            if (!event.total) return;
+            onUploadProgress: (
+              event
+            ) => {
 
-            setProgress(
-              Math.round(
-                (event.loaded * 100) /
-                  event.total
-              )
-            );
-          },
-        }
-      );
+              if (!event.total)
+                return;
+
+              setProgress(
+                Math.round(
+                  (event.loaded *
+                    100) /
+                    event.total
+                )
+              );
+            },
+          }
+        );
 
       const blob = new Blob(
         [response.data],
@@ -259,10 +317,15 @@ export default function useOrganizePdf() {
       setDownloadUrl(url);
 
     } catch (error) {
+
       console.error(error);
 
-      alert("Failed to organize PDF.");
+      alert(
+        "Failed to organize PDF."
+      );
+
     } finally {
+
       setLoading(false);
 
       setProgress(0);
@@ -276,8 +339,10 @@ export default function useOrganizePdf() {
     setPages,
 
     loading,
-
     progress,
+
+    uploading,
+    uploadProgress,
 
     downloadUrl,
 

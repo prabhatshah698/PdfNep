@@ -20,7 +20,7 @@ export default function HomeClient() {
     {
       name: "Excel to PDF",
       link: "/excel-to-pdf",
-      icon: "/icons/XLSX-to-pdf.png",
+      icon: "/icons/excel-to-pdf.png",
     },
 
     {
@@ -46,7 +46,7 @@ export default function HomeClient() {
     {
       name: "Organize PDF",
       link: "/organize-pdf",
-      icon: "/icons/Organize-pdf.png",
+      icon: "/icons/organize-pdf.png",
     },
 
     {
@@ -65,7 +65,7 @@ export default function HomeClient() {
       {
       name: "Protect / Lock PDF",
       link: "/protect-pdf",
-      icon: "/icons/Lock-pdf.png",
+      icon: "/icons/lock-pdf.png",
     },
   
     {

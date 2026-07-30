@@ -5,6 +5,7 @@ import { Download } from "lucide-react";
 import UploadBox from "@/components/upload/UploadBox";
 import ProgressBar from "@/components/upload/ProgressBar";
 import ConvertButton from "@/components/upload/ConvertButton";
+import UploadingOverlay from "@/components/upload/UploadingOverlay";
 
 import PdfToolbar from "@/components/organize/PdfToolbar";
 import PageGrid from "@/components/organize/PageGrid";
@@ -15,8 +16,12 @@ export default function OrganizePdfPage() {
   const {
     file,
     pages,
+
     loading,
     progress,
+
+    uploading,
+    uploadProgress,
 
     downloadUrl,
 
@@ -32,86 +37,94 @@ export default function OrganizePdfPage() {
   } = useOrganizePdf();
 
   return (
-    <main className="min-h-screen bg-gray-100">
-      <section className="max-w-7xl mx-auto px-6 py-14">
-        <h1 className="text-5xl font-bold text-center">
-          Organize PDF
-        </h1>
+    <>
+      {uploading && (
+        <UploadingOverlay
+          progress={uploadProgress}
+        />
+      )}
 
-        <p className="text-center text-gray-500 mt-4">
-          Rearrange, rotate, duplicate and delete pages.
-        </p>
+      <main className="min-h-screen bg-gray-100">
+        <section className="max-w-7xl mx-auto px-6 py-14">
+          <h1 className="text-5xl font-bold text-center">
+            Organize PDF
+          </h1>
 
-        {!file && (
-          <div className="mt-10">
-            <UploadBox
-              onFilesSelected={addFile}
-              accept=".pdf"
-              title="Select PDF"
-              description="or drag & drop PDF here"
-              buttonText="Choose PDF"
-            />
-          </div>
-        )}
+          <p className="text-center text-gray-500 mt-4">
+            Rearrange, rotate, duplicate and delete pages.
+          </p>
 
-        {file && (
-          <>
-            <PdfToolbar
-              totalPages={pages.length}
-              onRemove={removeFile}
-            />
+          {!file && (
+            <div className="mt-10">
+              <UploadBox
+                onFilesSelected={addFile}
+                accept=".pdf"
+                title="Select PDF"
+                description="or drag & drop PDF here"
+                buttonText="Choose PDF"
+              />
+            </div>
+          )}
 
-            <PageGrid
-              pages={pages}
-              reorderPages={reorderPages}
-              rotatePage={rotatePage}
-              deletePage={deletePage}
-              duplicatePage={duplicatePage}
-            />
+          {file && (
+            <>
+              <PdfToolbar
+                totalPages={pages.length}
+                onRemove={removeFile}
+              />
 
-            {loading && (
-              <ProgressBar progress={progress} />
-            )}
+              <PageGrid
+                pages={pages}
+                reorderPages={reorderPages}
+                rotatePage={rotatePage}
+                deletePage={deletePage}
+                duplicatePage={duplicatePage}
+              />
 
-            <ConvertButton
-              loading={loading}
-              disabled={loading || pages.length === 0}
-              onClick={convert}
-              buttonText="Save PDF"
-              loadingText="Organizing..."
-            />
+              {loading && (
+                <ProgressBar progress={progress} />
+              )}
 
-            {downloadUrl && !loading && (
-              <div className="mt-8 flex justify-center">
-                <a
-                  href={downloadUrl}
-                  download="PdfNep.pdf"
-                  className="
-                    inline-flex
-                    items-center
-                    gap-3
-                    rounded-xl
-                    bg-emerald-600
-                    px-8
-                    py-3.5
-                    text-white
-                    font-semibold
-                    shadow-md
-                    transition-all
-                    duration-200
-                    hover:bg-emerald-700
-                    hover:shadow-lg
-                    active:scale-95
-                  "
-                >
-                  <Download size={20} />
-                  Download Organized PDF
-                </a>
-              </div>
-            )}
-          </>
-        )}
-      </section>
-    </main>
+              <ConvertButton
+                loading={loading}
+                disabled={loading || pages.length === 0}
+                onClick={convert}
+                buttonText="Save PDF"
+                loadingText="Organizing..."
+              />
+
+              {downloadUrl && !loading && (
+                <div className="mt-8 flex justify-center">
+                  <a
+                    href={downloadUrl}
+                    download="PdfNep.pdf"
+                    className="
+                      inline-flex
+                      items-center
+                      gap-3
+                      rounded-xl
+                      bg-emerald-600
+                      px-8
+                      py-3.5
+                      text-white
+                      font-semibold
+                      shadow-md
+                      transition-all
+                      duration-200
+                      hover:bg-emerald-700
+                      hover:shadow-lg
+                      active:scale-95
+                    "
+                  >
+                    <Download size={20} />
+                    Download Organized PDF
+                  </a>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      </main>
+    </>
   );
 }
