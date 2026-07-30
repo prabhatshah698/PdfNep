@@ -20,7 +20,7 @@ from api.routes.unlock_pdf import router as unlock_pdf_router
 
 from utils.cleanup import start_cleanup
 
-app = FastAPI(title="DocTools API")
+app = FastAPI(title="PdfNep API")
 
 @app.exception_handler(StarletteHTTPException)
 async def custom_http_exception_handler(
@@ -44,9 +44,14 @@ async def custom_http_exception_handler(
         },
     )
 
+origins = [
+    "http://localhost:3000",
+    "https://pdfnep.vercel.app",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
