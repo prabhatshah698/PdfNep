@@ -9,3 +9,4 @@ reportlab
 qrcode[pil]
 pillow
 pypdf
+PyMuPDF==1.26.4
