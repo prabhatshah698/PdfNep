@@ -19,6 +19,10 @@ PPTX_DIR = os.path.join(BASE_DIR, "pptx_files")
 QR_DIR = os.path.join(BASE_DIR, "qr_codes")
 IMAGE_DIR = os.path.join(BASE_DIR, "images")
 THUMBNAIL_DIR = os.path.join(BASE_DIR, "thumbnails")
+os.makedirs(
+    THUMBNAIL_DIR,
+    exist_ok=True,
+)
 
 # ======================================
 # Create folders automatically

@@ -3,13 +3,20 @@ import uuid
 import fitz
 
 from fastapi import UploadFile
-API_URL = "http://127.0.0.1:8000"
 
 from core.config import (
     UPLOAD_DIR,
     THUMBNAIL_DIR,
-    # API_URL,
 )
+
+
+API_URL = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000",
+)
+
+print("API_URL =", API_URL)
+
 
 async def organize_preview_service(
     file: UploadFile,
