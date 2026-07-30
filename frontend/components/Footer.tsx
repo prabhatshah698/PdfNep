@@ -1,83 +1,158 @@
 import Link from "next/link";
+import { FileText, Mail, Heart } from "lucide-react";
+import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t border-gray-200 bg-white/70 backdrop-blur-xl">
+    <footer className="mt-24 border-t border-gray-200 bg-gradient-to-b from-white to-gray-50">
+      <div className="mx-auto max-w-7xl px-6 py-16">
 
-      <div className="max-w-6xl mx-auto px-6 py-10">
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
 
           {/* Brand */}
           <div>
-            <h2 className="text-lg font-bold text-gray-900">
-              DocTools
-            </h2>
-            <p className="text-sm text-gray-600 mt-3 leading-relaxed">
-              Fast, secure, and free online document tools for everyday use.
-              Convert, compress, and generate files instantly.
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-600 shadow-md">
+                <span className="text-sm font-black text-white">
+                  PN
+                </span>
+              </div>
+
+              <h2 className="text-xl font-black tracking-tight text-gray-900">
+                Pdf<span className="text-red-600">Nep</span>
+              </h2>
+            </div>
+
+            <p className="mt-5 text-sm leading-7 text-gray-600">
+              Fast, secure and easy-to-use document tools.
+              Convert, compress, merge and manage your files
+              online with just a few clicks.
             </p>
           </div>
 
           {/* Tools */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-3">
-              Tools
+            <h3 className="mb-5 text-base font-semibold text-gray-900">
+              Popular Tools
             </h3>
 
-            <div className="flex flex-col gap-2 text-sm text-gray-600">
-              <Link href="/word-to-pdf" className="hover:text-black transition">Word to PDF</Link>
-              <Link href="/pdf-to-word" className="hover:text-black transition">PDF to Word</Link>
-              <Link href="/ppt-to-pdf" className="hover:text-black transition">PPT to PDF</Link>
-              <Link href="/pdf-compressor" className="hover:text-black transition">Compress PDF</Link>
+            <div className="flex flex-col gap-3 text-sm">
+
+              <Link
+                href="/word-to-pdf"
+                className="text-gray-600 transition hover:text-blue-600"
+              >
+                Word to PDF
+              </Link>
+
+              <Link
+                href="/ppt-to-pdf"
+                className="text-gray-600 transition hover:text-blue-600"
+              >
+                PPT to PDF
+              </Link>
+
+              <Link
+                href="/image-to-pdf"
+                className="text-gray-600 transition hover:text-blue-600"
+              >
+                Image to PDF
+              </Link>
+
+              <Link
+                href="/pdf-compressor"
+                className="text-gray-600 transition hover:text-blue-600"
+              >
+                Compress PDF
+              </Link>
+
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-3">
+            <h3 className="mb-5 text-base font-semibold text-gray-900">
               Quick Links
             </h3>
 
-            <div className="flex flex-col gap-2 text-sm text-gray-600">
-              <Link href="/" className="hover:text-black transition">Home</Link>
-              <Link href="#tools" className="hover:text-black transition">All Tools</Link>
-              <Link href="/qr-generator" className="hover:text-black transition">QR Generator</Link>
+            <div className="flex flex-col gap-3 text-sm">
+
+              <Link
+                href="/"
+                className="text-gray-600 transition hover:text-blue-600"
+              >
+                Home
+              </Link>
+
+              <Link
+                href="#tools"
+                className="text-gray-600 transition hover:text-blue-600"
+              >
+                All Tools
+              </Link>
+
+              <Link
+                href="/qr-generator"
+                className="text-gray-600 transition hover:text-blue-600"
+              >
+                QR Generator
+              </Link>
+
+              <Link
+                href="/edit-pdf"
+                className="text-gray-600 transition hover:text-blue-600"
+              >
+                Edit PDF
+              </Link>
+
             </div>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-900 mb-3">
+            <h3 className="mb-5 text-base font-semibold text-gray-900">
               Contact
             </h3>
 
-            <p className="text-sm text-gray-600">
-              support@doctools.com Not Now
-            </p>
+            <div className="flex items-center gap-3 text-sm text-gray-600">
+              <Mail className="h-4 w-4 text-blue-600" />
 
-            <p className="text-sm text-gray-600 mt-2">
-              {/* Built with Next.js & FastAPI */}
-              Enjoy Your Journey, We shall be in contact soon...
+              <span>support@doctoolshub.com</span>
+            </div>
+
+            <p className="mt-5 text-sm leading-7 text-gray-600">
+              Need help or have suggestions?
+              We'd love to hear from you and improve
+              DocTools Hub together.
             </p>
           </div>
 
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-10 pt-6 border-t border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+        {/* Bottom */}
 
-          <p className="text-xs text-gray-500">
-            © {new Date().getFullYear()} DocTools. All rights reserved.
-          </p>
-          <p className="text-xs text-gray-500">
-            Thank You 💕 Visit Again
+        <div className="mt-14 flex flex-col items-center justify-between gap-5 border-t border-gray-200 pt-8 md:flex-row">
+
+          <p className="text-sm text-gray-500">
+            © {new Date().getFullYear()}{" "}
+            <span className="font-semibold text-gray-700">
+              DocTools Hub
+            </span>
+            . All rights reserved.
           </p>
 
-          <div className="flex gap-4 text-xs text-gray-500">
-            <Link href="#" className="hover:text-black transition">Privacy Policy</Link>
-            <Link href="#" className="hover:text-black transition">Terms</Link>
-            <Link href="#" className="hover:text-black transition">Support</Link>
+          <p className="flex items-center gap-2 text-sm text-gray-500">
+            Thank You
+            <Heart className="h-4 w-4 fill-red-500 text-red-500" />
+            Visit Again
+          </p>
+
+          <div className="flex items-center gap-2 text-sm text-gray-500">
+            <span>Designed & Built by</span>
+
+            <span className="font-semibold text-gray-900">
+              Prabhat Shah
+            </span>
           </div>
 
         </div>

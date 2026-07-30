@@ -1,10 +1,68 @@
-export default function sitemap() {
+import type { MetadataRoute } from "next";
+
+const baseUrl = "https://pdfnep.com";
+
+export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: "https://doc-tools-frontend.vercel.app" },
-    { url: "https://doc-tools-frontend.vercel.app/word-to-pdf" },
-    { url: "https://doc-tools-frontend.vercel.app/pdf-to-word" },
-    { url: "https://doc-tools-frontend.vercel.app/ppt-to-pdf" },
-    { url: "https://doc-tools-frontend.vercel.app/pdf-compressor" },
-    { url: "https://doc-tools-frontend.vercel.app/qr-generator" },
+    {
+      url: baseUrl,
+      priority: 1,
+      changeFrequency: "weekly",
+    },
+
+    {
+      url: `${baseUrl}/word-to-pdf`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/pdf-to-word`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/ppt-to-pdf`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/pdf-to-ppt`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/merge-pdf`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/split-pdf`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/compress-pdf`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/organize-pdf`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/protect-pdf`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/unlock-pdf`,
+      priority: 0.9,
+    },
+
+    {
+      url: `${baseUrl}/qr-generator`,
+      priority: 0.8,
+    },
   ];
 }

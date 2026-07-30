@@ -1,11 +1,12 @@
-export default function robots() {
+import type { MetadataRoute } from "next";
+
+export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-      },
-    ],
-    sitemap: "https://doc-tools-frontend.vercel.app/sitemap.xml",
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
+
+    sitemap: "https://pdfnep.com/sitemap.xml",
   };
 }
