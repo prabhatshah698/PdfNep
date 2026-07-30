@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   description:
     "PdfNep is a free online PDF toolkit to convert, compress, merge, split, organize, protect, unlock, and edit PDF files quickly and securely. No installation required.",
 
+  verification: {
+  google: "tZHnvI13wUubxPIoQ-CzxdOHzZ9ozwzoO-lxnd3D8tM",
+},
+
   keywords: [
     "PdfNep",
     "PDF tools",
