@@ -1,14 +1,24 @@
 import os
+import shutil
 import uuid
 import subprocess
 
 from fastapi import UploadFile, HTTPException
 from fastapi.responses import FileResponse
 
-from core.config import UPLOAD_DIR, PDF_DIR
+from core.config import (
+    UPLOAD_DIR,
+    PDF_DIR,
+    LIBREOFFICE_PATH,
+)
 
-# Windows LibreOffice path
-SOFFICE = r"C:\Program Files\LibreOffice\program\soffice.exe"
+# Detect LibreOffice automatically
+SOFFICE = (
+    LIBREOFFICE_PATH
+    or os.getenv("LIBREOFFICE_PATH")
+    or shutil.which("soffice")
+    or r"C:\Program Files\LibreOffice\program\soffice.exe"
+)
 
 
 async def word_to_pdf_service(file: UploadFile):
@@ -45,30 +55,36 @@ async def word_to_pdf_service(file: UploadFile):
                 "--nofirststartwizard",
                 "--convert-to",
                 "pdf",
+                input_path,
                 "--outdir",
                 PDF_DIR,
-                input_path,
             ],
             check=True,
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
             text=True,
         )
 
-        if not os.path.exists(output_path):
-            raise HTTPException(
-                status_code=500,
-                detail="PDF was not created."
-            )
+    except FileNotFoundError:
+        raise HTTPException(
+            status_code=500,
+            detail=f"LibreOffice executable not found.\nPath used: {SOFFICE}"
+        )
 
     except subprocess.CalledProcessError as e:
-
         raise HTTPException(
             status_code=500,
             detail=f"LibreOffice Error:\n{e.stderr}"
         )
 
+    if not os.path.exists(output_path):
+        raise HTTPException(
+            status_code=500,
+            detail="PDF was not created."
+        )
+
     return FileResponse(
         output_path,
         media_type="application/pdf",
-        filename="output.pdf",
+        filename="converted.pdf",
     )

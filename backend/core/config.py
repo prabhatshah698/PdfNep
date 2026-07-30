@@ -61,3 +61,21 @@ SEARCH_ITERATIONS = 10
 # ======================================
 
 FILE_TTL = 30 * 60
+
+# Compress pdf
+# ====================================
+
+import shutil
+
+LIBREOFFICE_PATH = (
+    os.getenv("LIBREOFFICE_PATH")
+    or shutil.which("soffice")
+    or r"C:\Program Files\LibreOffice\program\soffice.exe"
+)
+
+GS_PATH = (
+    os.getenv("GS_PATH")
+    or shutil.which("gs")
+    or shutil.which("gswin64c")
+    or r"C:\Program Files\gs\gs10.07.0\bin\gswin64c.exe"
+)
